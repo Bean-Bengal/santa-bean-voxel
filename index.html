@@ -183,17 +183,20 @@ Kit.voxel({
   palette: { g:'#3f8a4a', d:'#2c6436', l:'#5fae68', f:'#d9a05b', s:'#7a4a22', k:'#2a2622', p:'#e88a9a', r:'#c9302c', w:'#fbfbf6', b:'#8a8a8a' },
   mm: 2, spin: true, yaw: 0.4, pitch: 0.4,
   build(m) {
-    // base plate
     m.box(-11, 0, -11, 22, 2, 22, 'b');
-    // cloak body
     m.box(-9, 2, -8, 18, 4, 16, 'd');
     m.box(-8, 6, -7, 16, 5, 14, 'g');
     m.box(-7, 11, -6, 14, 4, 12, 'g');
     m.box(-7, 15, -6, 14, 1, 12, 'l');
-    // stumpy front paws
+    // shoulders poking out past the beard
+    m.box(-10, 9, -5, 3, 4, 10, 'g');
+    m.box(7, 9, -5, 3, 4, 10, 'g');
+    m.box(-10, 13, -5, 3, 1, 10, 'l');
+    m.box(7, 13, -5, 3, 1, 10, 'l');
+    // paws
     m.box(-5, 2, 8, 4, 2, 3, 'f');
     m.box(1, 2, 8, 4, 2, 3, 'f');
-    // curled tail: leaves the back, sweeps round the right side, tip rises
+    // tail
     m.box(-1, 2, -10, 3, 3, 2, 's');
     m.box(1, 2, -10, 6, 3, 3, 'f');
     m.box(7, 2, -9, 3, 3, 4, 's');
@@ -204,10 +207,8 @@ Kit.voxel({
     // head
     m.box(-7, 16, -6, 14, 9, 12, 'f');
     m.box(-7, 16, -6, 14, 1, 12, 's');
-    // folded ears
     m.box(-8, 22, -1, 2, 3, 4, 's');
     m.box(6, 22, -1, 2, 3, 4, 's');
-    // spots: front, cheeks, sides, back
     m.set(-4, 23, 6, 's'); m.set(-3, 23, 6, 's');
     m.set(3, 23, 6, 's'); m.set(4, 22, 6, 's');
     m.set(5, 20, 6, 's'); m.set(6, 19, 6, 's');
@@ -221,6 +222,7 @@ Kit.voxel({
     // face
     m.box(-5, 20, 6, 2, 2, 1, 'k');
     m.box(3, 20, 6, 2, 2, 1, 'k');
+    m.set(-4, 21, 6, 'w'); m.set(4, 21, 6, 'w');
     m.box(-1, 18, 6, 2, 1, 2, 'p');
     // beard
     m.box(-6, 14, 6, 12, 4, 2, 'w');
@@ -228,8 +230,9 @@ Kit.voxel({
     m.box(-3, 9, 6, 6, 2, 3, 'w');
     m.box(-6, 15, -6, 2, 5, 12, 'w');
     m.box(4, 15, -6, 2, 5, 12, 'w');
+    m.carve.box(-1, 14, 8, 2, 1, 1);
     // hat
-    m.box(-7, 24, -6, 14, 2, 12, 'w');
+    m.box(-8, 24, -7, 16, 2, 14, 'w');
     m.box(-6, 26, -5, 12, 3, 10, 'r');
     m.box(-5, 29, -4, 9, 3, 8, 'r');
     m.box(-4, 32, -3, 7, 2, 6, 'r');
