@@ -179,13 +179,13 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Santa Bean', by: 'Bean', note: 'Sitting Bean in the green cloak, Santa hat and white beard.',
+  title: 'Santa Bean', by: 'Bean', note: 'Sitting Bean in the green cloak, Santa hat and white beard, spotted head and curled tail.',
   palette: { g:'#3f8a4a', d:'#2c6436', l:'#5fae68', f:'#d9a05b', s:'#7a4a22', k:'#2a2622', p:'#e88a9a', r:'#c9302c', w:'#fbfbf6', b:'#8a8a8a' },
   mm: 2, spin: true, yaw: 0.4, pitch: 0.4,
   build(m) {
     // base plate
     m.box(-11, 0, -11, 22, 2, 22, 'b');
-    // cloak body, stepping in as it rises
+    // cloak body
     m.box(-9, 2, -8, 18, 4, 16, 'd');
     m.box(-8, 6, -7, 16, 5, 14, 'g');
     m.box(-7, 11, -6, 14, 4, 12, 'g');
@@ -193,17 +193,31 @@ Kit.voxel({
     // stumpy front paws
     m.box(-5, 2, 8, 4, 2, 3, 'f');
     m.box(1, 2, 8, 4, 2, 3, 'f');
-    // tail behind
-    m.box(-1, 2, -12, 3, 3, 4, 's');
-    m.box(-1, 5, -12, 3, 6, 3, 'f');
+    // curled tail: leaves the back, sweeps round the right side, tip rises
+    m.box(-1, 2, -10, 3, 3, 2, 's');
+    m.box(1, 2, -10, 6, 3, 3, 'f');
+    m.box(7, 2, -9, 3, 3, 4, 's');
+    m.box(8, 2, -5, 3, 3, 6, 'f');
+    m.box(8, 2, 1, 3, 3, 5, 's');
+    m.box(8, 5, 4, 3, 3, 3, 'f');
+    m.box(8, 8, 5, 3, 2, 3, 's');
     // head
     m.box(-7, 16, -6, 14, 9, 12, 'f');
     m.box(-7, 16, -6, 14, 1, 12, 's');
-    // folded ears (mirrored by hand)
+    // folded ears
     m.box(-8, 22, -1, 2, 3, 4, 's');
     m.box(6, 22, -1, 2, 3, 4, 's');
-    // spots
-    m.set(-4, 24, 6, 's'); m.set(3, 24, 6, 's'); m.set(5, 20, 6, 's');
+    // spots: front, cheeks, sides, back
+    m.set(-4, 23, 6, 's'); m.set(-3, 23, 6, 's');
+    m.set(3, 23, 6, 's'); m.set(4, 22, 6, 's');
+    m.set(5, 20, 6, 's'); m.set(6, 19, 6, 's');
+    m.set(-6, 18, 6, 's'); m.set(-5, 18, 6, 's');
+    m.box(-8, 19, -4, 1, 2, 2, 's');
+    m.box(7, 20, 2, 1, 2, 2, 's');
+    m.box(7, 18, -3, 1, 2, 2, 's');
+    m.box(-8, 21, 3, 1, 1, 2, 's');
+    m.box(-4, 20, -7, 2, 2, 1, 's');
+    m.box(2, 22, -7, 2, 2, 1, 's');
     // face
     m.box(-5, 20, 6, 2, 2, 1, 'k');
     m.box(3, 20, 6, 2, 2, 1, 'k');
@@ -220,7 +234,6 @@ Kit.voxel({
     m.box(-5, 29, -4, 9, 3, 8, 'r');
     m.box(-4, 32, -3, 7, 2, 6, 'r');
     m.box(-2, 34, -2, 5, 2, 4, 'r');
-    // hat tip droops to one side, bobble
     m.box(2, 34, -2, 3, 2, 3, 'r');
     m.sphere(5, 33, 0, 2.5, 'w');
   } })
